@@ -11,7 +11,7 @@ catalog:
   # The bundled vitest peers on a real `vite` range, while vite-plus provides `vite` as this core alias;
   # pnpm can only satisfy that peer through the override below. Keep the version in lockstep with the
   # `vite-plus` entry (same release train; Dependabot does not see the mapping).
-  vite: npm:@voidzero-dev/vite-plus-core@1.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
   '@perfectpan/lint-config': github:PerfectPan/lint-config#v0.9.1
   '@types/node': 24.19.2
   typescript: 7.0.2
