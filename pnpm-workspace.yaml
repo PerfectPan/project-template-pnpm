@@ -13,7 +13,7 @@ catalog:
   # `npm view vite-plus@<version> dependencies` (from vite-plus 1.7.0, vite-plus-core uses Vite 8.x numbering).
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
   '@perfectpan/lint-config': github:PerfectPan/lint-config#v0.9.1
-  '@types/node': 24.19.2
+  '@types/node': 24.19.4
   typescript: 7.0.2
   vite-plus: 1.7.0
 
