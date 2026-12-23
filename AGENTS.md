@@ -27,13 +27,17 @@ pnpm install
 # After adding or changing a dependency, refresh the lockfile and commit it:
 pnpm install
 
-# Aggregate gate: format:check, build, lint, typecheck, test:
+# Aggregate gate: format:check, duplicates, build, lint, knip, knip:production, typecheck, test:
 pnpm run check
 
 # Individual gates (run in every workspace package that defines them):
 pnpm run format        # or format:check
+pnpm run duplicates    # jscpd duplicate-code check against packages and scripts
+pnpm run duplicates:audit # write a jscpd JSON audit report to tmp/duplicates-audit
 pnpm run build
 pnpm run lint          # vp lint: oxlint with type-aware rules and TypeScript diagnostics
+pnpm run knip          # unused files, exports, and dependencies
+pnpm run knip:production # same analysis over production entries only
 pnpm run typecheck
 pnpm run test
 
@@ -95,7 +99,7 @@ For non-trivial changes:
 - Organize code by domain boundaries, layer boundaries, and test boundaries before mechanical one-file-per-export preferences.
 - Put unit tests next to the code they test (for TypeScript, `foo.test.ts` beside `foo.ts`; other languages follow their own convention). Integration tests, which cross modules, run a built artifact, or go through an external boundary such as HTTP or a database, live in the package's `test/` directory, with shared fixtures under `test/fixtures/`.
 - Keep domain rules, application services, infrastructure adapters, UI/CLI entrypoints, persistence, and test fixtures separated when those responsibilities exist.
-- JavaScript or TypeScript projects take shared lint, format, and `tsconfig` rules from the `PerfectPan/lint-config` repository; see its README. Extend those shared configs instead of copying them.
+- JavaScript or TypeScript projects take shared lint, format, and `tsconfig` rules from the `PerfectPan/lint-config` repository; see its README. Extend those shared configs instead of copying them. `scripts/vite-config-policy.test.ts` checks that every workspace `packages/*` and `scripts` keeps the unmodified shared `fmt` and `lint` configuration (only `ignorePatterns` differs: `["dist/**"]` for `packages/*`, `["node_modules/**"]` for `scripts`).
 - Do not introduce a shared abstraction unless it removes real duplication, clarifies a boundary, or matches an existing project pattern.
 - When a file starts mixing multiple responsibilities or layers, split by responsibility rather than by arbitrary size.
 - Non-trivial architectural or multi-PR changes use a Plan in `docs/plans/` to record design choices before implementation; routine fixes and localized changes do not.

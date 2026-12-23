@@ -59,7 +59,7 @@ deliberately. A published package needs a stable `version`, a `repository.url` p
 # Local Git hooks:
 ./scripts/install-git-hooks.sh
 
-# Aggregate gate: format:check, build, lint, typecheck, test, repository checks:
+# Aggregate gate: format:check, duplicates, build, lint, knip, knip:production, typecheck, test, repository checks:
 pnpm run check
 
 # PR/MR title:

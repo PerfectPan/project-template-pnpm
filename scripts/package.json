@@ -7,7 +7,7 @@
   "scripts": {
     "lint": "vp lint 2>&1",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vp test --passWithNoTests 2>&1",
+    "test": "vp test 2>&1",
     "format": "vp fmt .",
     "format:check": "vp fmt --check ."
   },

@@ -10,9 +10,13 @@
     "test": "pnpm -r run test",
     "format": "pnpm -r run format",
     "format:check": "pnpm -r run format:check",
+    "duplicates": "jscpd --config node_modules/@perfectpan/lint-config/jscpd.json packages scripts --ignore '**/node_modules/**,**/dist/**,**/coverage/**,**/.vite/**,**/*.json,**/*.test.*,**/*.spec.*' --format 'typescript,javascript'",
+    "duplicates:audit": "jscpd --config node_modules/@perfectpan/lint-config/jscpd-audit.json packages scripts --absolute --output tmp/duplicates-audit --ignore '**/node_modules/**,**/dist/**,**/coverage/**,**/.vite/**,**/*.json' --format 'typescript,javascript'",
+    "knip": "knip",
+    "knip:production": "knip --production",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "check": "pnpm run format:check && pnpm run build && pnpm run lint && pnpm run typecheck && pnpm run test"
+    "check": "pnpm run format:check && pnpm run duplicates && pnpm run build && pnpm run lint && pnpm run knip && pnpm run knip:production && pnpm run typecheck && pnpm run test"
   },
   "engines": {
     "node": "^26.13.1"
@@ -28,6 +32,9 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
-    "@changesets/cli": "3.2.0"
+    "@changesets/cli": "3.2.0",
+    "@perfectpan/lint-config": "catalog:",
+    "jscpd": "5.4.3",
+    "knip": "6.55.0"
   }
 }
