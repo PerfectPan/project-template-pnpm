@@ -11,10 +11,10 @@ template's contribution workflow (Change Design Gate and Plans), review checks, 
 
 | Concern | Choice |
 | --- | --- |
-| Monorepo | pnpm 12.8.1 workspace, pinned in the root `package.json` `packageManager` field; members in `pnpm-workspace.yaml` |
+| Monorepo | pnpm 12.29.0 workspace, pinned in the root `package.json` `packageManager` field; members in `pnpm-workspace.yaml` |
 | Runtime | Node.js `^26.13.1` for development and CI; `.node-version` selects major 26. `engines` and `devEngines.runtime` enforce the security floor (`>=26.13.1 <27`), and CI resolves the latest matching release |
 | Language | TypeScript 7.0.2, `tsconfig` extends `@perfectpan/lint-config/tsconfig/node.json` |
-| Toolchain | Vite+ (`vp`) 1.1.0 for build (`vp pack`), lint (`vp lint`), format (`vp fmt`) and tests (`vp test`); shared settings from [`@perfectpan/lint-config`](https://github.com/PerfectPan/lint-config) v0.7.1; type check stays `tsc` |
+| Toolchain | Vite+ (`vp`) 1.10.0 for build (`vp pack`), lint (`vp lint`), format (`vp fmt`) and tests (`vp test`); shared settings from [`@perfectpan/lint-config`](https://github.com/PerfectPan/lint-config) v0.11.0; type check stays `tsc` |
 | Tests | Vitest 5 bundled in Vite+; test files import from `vite-plus/test` |
 | Shared versions | External dependencies used by workspace packages live in the `pnpm-workspace.yaml` catalog; `catalogMode: strict` rejects `pnpm add` of a cataloged package at an off-catalog version |
 | Releases | Changesets (`pnpm changeset`) with `changesets/action`: automatic draft version PR on `main`, npm Trusted Publishing with provenance, one tag and GitHub Release per published package |
@@ -62,9 +62,10 @@ template's contribution workflow (Change Design Gate and Plans), review checks, 
 ```text
 pnpm-workspace.yaml           workspace members, the shared dependency catalog, pnpm and release settings
 pnpm-lock.yaml                the one lockfile for the whole workspace
+knip.ts                       workspace-wide Knip configuration built on @perfectpan/lint-config/knip
 .changeset/                   pending change records, consumed by the Release workflow
 packages/example/             example public library: src, vp pack build to dist, vite-plus/test suite
-scripts/                      repo-scripts project and the template's shell checks
+scripts/                      repo-scripts project, vite.config policy test, and the template's shell checks
 .github/workflows/            ci.yml, review.yml, publish-npm.yml
 docs/development/release.md   release runbook
 ```
@@ -76,7 +77,9 @@ publishes nothing, and its scripts call `pnpm -r`, so `pnpm run check` works fro
 
 | Command | What it runs |
 | --- | --- |
-| `pnpm run check` | `format:check`, `build`, `lint`, `typecheck`, `test` (repository checks run in the Review workflow and the pre-commit hook) |
+| `pnpm run check` | `format:check`, `duplicates`, `build`, `lint`, `knip`, `knip:production`, `typecheck`, `test` (repository checks run in the Review workflow and the pre-commit hook) |
+| `pnpm run duplicates` / `duplicates:audit` | `jscpd` duplicate-code check on `packages` and `scripts` (audit writes a JSON report to `tmp/duplicates-audit`) |
+| `pnpm run knip` / `knip:production` | `knip` unused-file, export, and dependency check (`--production` restricts to production entries) |
 | `pnpm run build` / `lint` / `typecheck` / `test` / `format` / `format:check` | `pnpm -r run <task>`: the task in every workspace package that defines it |
 | `pnpm --filter @scope/example run test` | one package's task; add `...` after the name to include its workspace dependencies |
 | `pnpm changeset` | record a change for the affected published packages |
